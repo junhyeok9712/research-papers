@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Daily Papers</title>
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--text:#1d1d1f;--muted:#6b6b70;--line:#e2dfd7;--accent:#2f5bd3;--err:#a8341f;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#131416;--card:#1c1d20;--text:#ececee;--muted:#9a9aa2;--line:#2e3035;--accent:#8aa8ff;--err:#ff8f7a;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;padding:16px}
+.lock{width:100%;max-width:360px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px 24px}
+h1{font-size:20px;margin:0 0 4px}p{margin:0 0 16px;color:var(--muted);font-size:14px}
+input[type=password]{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text)}
+label{display:flex;gap:6px;align-items:center;font-size:13.5px;color:var(--muted);margin:10px 0 14px}
+button{width:100%;font:inherit;font-size:15px;font-weight:600;padding:10px;border:0;border-radius:10px;background:var(--accent);color:#fff;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}#dp-err{color:var(--err);font-size:13.5px;margin:12px 0 0}
+</style>
+</head>
+<body>
+<main class="lock" id="dp-lock" hidden>
+<h1>Daily Papers</h1>
+<p>비밀번호를 입력해야 볼 수 있습니다.</p>
+<form id="dp-form">
+<input type="password" id="dp-pw" autocomplete="current-password" aria-label="비밀번호" required autofocus>
+<label><input type="checkbox" id="dp-remember"> 이 기기에서 기억하기</label>
+<button id="dp-go" type="submit">열기</button>
+<p id="dp-err" role="alert" hidden>비밀번호가 맞지 않습니다.</p>
+</form>
+</main>
+<noscript>이 페이지는 JavaScript로 복호화됩니다.</noscript>
+<script id="dp-payload" type="application/json">{"v": 1, "z": 1, "salt": "ftg+w6PYKBOpSo+H3q0T9w==", "iter": 600000, "iv": "gZmY3RG2eMXNfJfv", "ct": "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"}</script>
+<script>
+(async function () {
+  var P = JSON.parse(document.getElementById('dp-payload').textContent);
+  var K = 'rn-key-' + P.salt;
+  function bytes(s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); }
+  function text(b) { var s = ''; b.forEach(function (x) { s += String.fromCharCode(x); }); return btoa(s); }
+  function get() { try { return sessionStorage.getItem(K) || localStorage.getItem(K); } catch (e) { return null; } }
+  function forget() { try { sessionStorage.removeItem(K); localStorage.removeItem(K); } catch (e) {} }
+  async function decrypt(raw) {
+    var key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+    var pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(P.iv) }, key, bytes(P.ct));
+    if (!P.z) return new TextDecoder().decode(pt);
+    var stream = new Blob([pt]).stream().pipeThrough(new DecompressionStream('gzip'));
+    return await new Response(stream).text();
+  }
+  function show(html) {
+    // swap the DOM in place (document.write during page load can leave the load hanging)
+    var doc = new DOMParser().parseFromString(html, 'text/html');
+    document.replaceChild(document.importNode(doc.documentElement, true), document.documentElement);
+    document.querySelectorAll('script').forEach(function (old) {
+      var s = document.createElement('script');  // imported scripts don't run; recreate them
+      Array.prototype.forEach.call(old.attributes, function (a) { s.setAttribute(a.name, a.value); });
+      if (old.src) s.async = false;  // keep document order (KaTeX before its auto-render)
+      s.text = old.text;
+      old.replaceWith(s);
+    });
+  }
+  var saved = get();
+  if (saved) {
+    try { show(await decrypt(bytes(saved))); return; } catch (e) { forget(); }
+  }
+  var lock = document.getElementById('dp-lock');
+  lock.hidden = false;
+  document.getElementById('dp-form').addEventListener('submit', async function (ev) {
+    ev.preventDefault();
+    var go = document.getElementById('dp-go'), err = document.getElementById('dp-err');
+    go.disabled = true; err.hidden = true;
+    try {
+      var pw = new TextEncoder().encode(document.getElementById('dp-pw').value);
+      var base = await crypto.subtle.importKey('raw', pw, 'PBKDF2', false, ['deriveBits']);
+      var raw = new Uint8Array(await crypto.subtle.deriveBits(
+        { name: 'PBKDF2', hash: 'SHA-256', salt: bytes(P.salt), iterations: P.iter }, base, 256));
+      var html = await decrypt(raw);
+      try {
+        sessionStorage.setItem(K, text(raw));
+        if (document.getElementById('dp-remember').checked) localStorage.setItem(K, text(raw));
+      } catch (e) {}
+      show(html);
+    } catch (e) {
+      err.hidden = false; go.disabled = false;
+      document.getElementById('dp-pw').select();
+    }
+  });
+})();
+</script>
+</body>
+</html>
